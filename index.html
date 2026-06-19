@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoomBridge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#eef2ff,#f8fafc);
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+header h1{
+    font-size:48px;
+    color:#4f46e5;
+}
+
+header p{
+    color:#64748b;
+    margin-top:5px;
+}
+
+.stats-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.stat-card h2{
+    font-size:36px;
+    color:#4f46e5;
+}
+
+.stat-card p{
+    color:#64748b;
+}
+
+.danger h2{
+    color:#ef4444;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card h2{
+    color:#334155;
+    margin-bottom:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:15px;
+}
+
+input{
+    padding:14px;
+    border:2px solid #dbeafe;
+    border-radius:12px;
+    outline:none;
+    font-size:14px;
+}
+
+input:focus{
+    border-color:#4f46e5;
+}
+
+button{
+    background:#4f46e5;
+    color:white;
+    border:none;
+    padding:14px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.alokasi-btn{
+    width:100%;
+    font-size:18px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#4f46e5;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #e2e8f0;
+    text-align:center;
+}
+
+.belum-card{
+    background:#fef2f2;
+    border-left:5px solid #ef4444;
+    padding:15px;
+    border-radius:12px;
+    margin-top:10px;
+}
+
+.success-card{
+    background:#ecfdf5;
+    border-left:5px solid #22c55e;
+    padding:15px;
+    border-radius:12px;
+    color:#166534;
+    font-weight:600;
+}
+
+footer{
+    text-align:center;
+    margin-top:30px;
+    color:#64748b;
+    font-weight:500;
+}
+
+@media(max-width:768px){
+    header h1{
+        font-size:35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>🏫 RoomBridge</h1>
+    <p>Sistem Alokasi Ruangan Kuliah Otomatis</p>
+</header>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h2 id="totalMatkul">0</h2>
+        <p>Mata Kuliah</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="totalRuangan">0</h2>
+        <p>Ruangan</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="alokasiBerhasil">0</h2>
+        <p>Alokasi Berhasil</p>
+    </div>
+
+    <div class="stat-card danger">
+        <h2 id="belumDapat">0</h2>
+        <p>Belum Dapat Ruangan</p>
+    </div>
+
+</div>
+
+<section class="card">
+    <h2>📚 Input Mata Kuliah</h2>
+
+    <div class="form-grid">
+        <input type="text" id="namaMatkul" placeholder="Nama Mata Kuliah">
+        <input type="number" id="jumlahMahasiswa" placeholder="Jumlah Mahasiswa">
+        <input type="text" id="hari" placeholder="Hari">
+        <input type="text" id="jam" placeholder="Jam">
+    </div>
+
+    <button onclick="tambahMatkul()">Tambah Mata Kuliah</button>
+</section>
+
+<section class="card">
+    <h2>🏢 Input Ruangan</h2>
+
+    <div class="form-grid">
+        <input type="text" id="namaRuangan" placeholder="Nama Ruangan">
+        <input type="number" id="kapasitas" placeholder="Kapasitas">
+    </div>
+
+    <button onclick="tambahRuangan()">Tambah Ruangan</button>
+</section>
+
+<section class="card">
+    <button class="alokasi-btn" onclick="alokasikanRuangan()">
+        🚀 Proses Alokasi Ruangan
+    </button>
+</section>
+
+<section class="card">
+    <h2>✅ Hasil Alokasi</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Mata Kuliah</th>
+                <th>Mahasiswa</th>
+                <th>Ruangan</th>
+            </tr>
+        </thead>
+
+        <tbody id="hasilAlokasi">
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h2>❌ Mata Kuliah Belum Mendapat Ruangan</h2>
+    <div id="belumDapatRuanganList"></div>
+</section>
+
+<footer>
+    RoomBridge Kelompok 7 |
+    David • Kartika • Syabillah • Khairul • Gala
+</footer>
+
+</div>
+
+<script>
+let mataKuliah = [];
+let ruangan = [];
+
+let hasilAlokasiData = [];
+let belumDapatRuangan = [];
+
+function tambahMatkul(){
+
+    const nama =
+    document.getElementById("namaMatkul").value;
+
+    const jumlah =
+    document.getElementById("jumlahMahasiswa").value;
+
+    const hari =
+    document.getElementById("hari").value;
+
+    const jam =
+    document.getElementById("jam").value;
+
+    if(!nama || !jumlah){
+        alert("Lengkapi data mata kuliah!");
+        return;
+    }
+
+    mataKuliah.push({
+        nama,
+        jumlahMahasiswa:Number(jumlah),
+        hari,
+        jam
+    });
+
+    updateStatistik();
+
+    document.getElementById("namaMatkul").value="";
+    document.getElementById("jumlahMahasiswa").value="";
+    document.getElementById("hari").value="";
+    document.getElementById("jam").value="";
+}
+
+function tambahRuangan(){
+
+    const nama =
+    document.getElementById("namaRuangan").value;
+
+    const kapasitas =
+    document.getElementById("kapasitas").value;
+
+    if(!nama || !kapasitas){
+        alert("Lengkapi data ruangan!");
+        return;
+    }
+
+    ruangan.push({
+        nama,
+        kapasitas:Number(kapasitas)
+    });
+
+    updateStatistik();
+
+    document.getElementById("namaRuangan").value="";
+    document.getElementById("kapasitas").value="";
+}
+
+function alokasikanRuangan(){
+
+    hasilAlokasiData = [];
+    belumDapatRuangan = [];
+
+    mataKuliah.forEach(mk=>{
+
+        const ruang =
+        ruangan.find(r =>
+            r.kapasitas >= mk.jumlahMahasiswa
+        );
+
+        if(ruang){
+
+            hasilAlokasiData.push({
+                mataKuliah:mk.nama,
+                mahasiswa:mk.jumlahMahasiswa,
+                ruangan:ruang.nama
+            });
+
+        }else{
+
+            belumDapatRuangan.push({
+                mataKuliah:mk.nama,
+                mahasiswa:mk.jumlahMahasiswa
+            });
+
+        }
+
+    });
+
+    tampilkanHasil();
+    updateStatistik();
+}
+
+function tampilkanHasil(){
+
+    const tbody =
+    document.getElementById("hasilAlokasi");
+
+    const belum =
+    document.getElementById("belumDapatRuanganList");
+
+    tbody.innerHTML="";
+    belum.innerHTML="";
+
+    hasilAlokasiData.forEach(item=>{
+
+        tbody.innerHTML += `
+        <tr>
+            <td>${item.mataKuliah}</td>
+            <td>${item.mahasiswa}</td>
+            <td>${item.ruangan}</td>
+        </tr>
+        `;
+    });
+
+    if(belumDapatRuangan.length===0){
+
+        belum.innerHTML=`
+        <div class="success-card">
+            ✅ Semua mata kuliah berhasil mendapatkan ruangan
+        </div>
+        `;
+
+    }else{
+
+        belumDapatRuangan.forEach(item=>{
+
+            belum.innerHTML += `
+            <div class="belum-card">
+                <strong>${item.mataKuliah}</strong><br>
+                ${item.mahasiswa} mahasiswa
+            </div>
+            `;
+        });
+    }
+}
+
+function updateStatistik(){
+
+    document.getElementById("totalMatkul").textContent =
+    mataKuliah.length;
+
+    document.getElementById("totalRuangan").textContent =
+    ruangan.length;
+
+    document.getElementById("alokasiBerhasil").textContent =
+    hasilAlokasiData.length;
+
+    document.getElementById("belumDapat").textContent =
+    belumDapatRuangan.length;
+}
+</script>
+
+</body>
+</html>
